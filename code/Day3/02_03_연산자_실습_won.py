@@ -80,4 +80,7 @@ print("가동률", oper_hour / total_hour * 100, "%")
 
 # 7 시간 변환
 print("====7번====")
-print(500 // 60, "시간", 500 % 60, "분")
+hours = 500 // 60
+minutes = 500 % 60
+
+print(hours, "시간", minutes, "분")
