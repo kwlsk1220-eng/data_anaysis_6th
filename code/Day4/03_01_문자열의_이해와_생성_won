@@ -1,0 +1,33 @@
+# 여러 줄 문자열
+print("===1번===")
+
+message = """가동 점검표
+1. 온도 확인
+2. 압력 확인
+"""
+print(message)
+
+
+# 설비 라벨 이어 붙이기
+print("===2번===")
+code = "PUMP_A"
+status = "정상"
+date = "2026-12-10"
+
+print(code + "/" + status + "/" + date)
+
+
+# 설비 정보 카드 만들기
+print("===3번===")
+
+code = "PUMP_A"
+status = "정상"
+op_time = 1200
+check_date = "2026 - 12 - 10"
+
+
+print(
+    "설비:" + code + "\n" + "상태:" + status + "\n"
+    "가동:" + str(op_time) + "시간" + "\n"
+    "점검:" + check_date
+)
