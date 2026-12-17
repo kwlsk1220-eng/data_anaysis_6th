@@ -44,4 +44,4 @@ spl_date = date.split("-")
 print(f"출입 예정일: {spl_date[0]}년 {spl_date[1]}월 {spl_date[2]}일")
 print(
     f"출입 가능 여부: {int(cl_employee_id[-2:])%2==int(spl_date[2])%2}"
-)  # 2로 나머지가 같은지
+)  # 2로 나눈 나머지가 같은지

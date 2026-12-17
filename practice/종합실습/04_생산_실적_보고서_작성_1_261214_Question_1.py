@@ -58,16 +58,17 @@ per_goal = real_product / goal_product * 100
 is_goal = real_product >= goal_product
 
 
-print("""==============================
+print(f"""==============================
        생산 실적 보고서
-==============================""")
-print(f" 파일명 적합 여부: {is_ok_filename}")
-
-print("------------------------------")
-print(f"""생산라인: {line}
+==============================
+파일명: {cl_filename}
+파일명 적합 여부: {is_ok_filename}
+------------------------------
+생산라인: {line}
 목표 생산량: {goal_product}kg
 실제 생산량: {real_product}kg
 생산량 차이: {diff_product:.1f}kg
 목표 달성률: {per_goal:.2f}%
 목표 달성 여부: {is_goal}
+==============================
 """)
