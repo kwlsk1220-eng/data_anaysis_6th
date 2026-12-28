@@ -10,20 +10,16 @@
 # 추가 점검  이상 ['PRESS-11'] / 정상 ['PRESS-01']
 
 
-readings = [
-    ("PRESS-01", -0.1764),
-    ("PRESS-02", 0.1000),
-    ("PRESS-03", 0.0103),
-    ("PRESS-04", -0.0126),
-    ("PRESS-05", 0.2451),
-    ("PRESS-06", 0.2131),
-    ("PRESS-07", -0.0220),
-    ("PRESS-08", -0.0366),
-    ("PRESS-09", 0.0883),
-    ("PRESS-10", -0.5406),
-    ("PRESS-11", -0.1504),
-    ("PRESS-12", -0.0071),
-]
+import csv
+
+with open("data/08_press.csv", "r", encoding="utf-8") as f:
+    reader = csv.reader(f)
+    rows = list(reader)
+    readings = []
+    for i in rows[1:]:
+        readings.append((i[0], float(i[3])))
+
+
 current_limit = 0.20
 new_limit = 0.15
 

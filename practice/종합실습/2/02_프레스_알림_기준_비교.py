@@ -72,6 +72,7 @@ faults = {"PRESS-10", "PRESS-11", "PRESS-12"}
 # ── 06_02 풀이 ────────────────────────────────────────────
 # 주어진 변수를 사용하세요. 각 목록 안에서 설비 ID의 순서는 자유입니다.
 
+
 current_over = set()
 new_over = set()
 for i in readings:

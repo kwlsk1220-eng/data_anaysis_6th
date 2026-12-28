@@ -1,0 +1,269 @@
+# 08_01 실습 1. import 세 방식으로 모듈 가져오기
+#
+# math 모듈의 sqrt(16)과 ceil(4.2)를 다음 세 방식으로 호출하세요.
+#
+# 1. import로 모듈 전체를 가져와 모듈명을 붙여 호출하세요.
+# 2. from ... import로 두 함수만 가져와 모듈명 없이 호출하세요.
+# 3. import ... as로 모듈에 별명을 붙이고 그 별명으로 호출하세요.
+# 4. 각 방식의 결과를 한 줄씩 출력하고 세 결과가 같은지 확인하세요.
+#
+# 예상 결과
+# 4.0 5
+# 4.0 5
+# 4.0 5
+
+
+# import math
+# from math import sqrt, ceil
+# import math as mt
+
+# print(math.sqrt(16), math.ceil(4.2))
+# print(sqrt(16), ceil(4.2))
+# print(mt.sqrt(16), mt.ceil(4.2))
+
+
+# 08_01 실습 2. 표준 라이브러리로 센서값 만들기
+#
+# 1. random과 math 모듈을 가져오세요.
+# 2. randint로 1 이상 100 이하의 무작위 정수 하나를 만들어 출력하세요.
+# 3. math 모듈로 방금 만든 정수의 제곱근을 구해 출력하세요.
+# 4. 여러 번 실행해 센서값과 제곱근이 어떻게 달라지는지 확인하세요.
+#
+# 예상 결과
+# 첫 줄에는 1~100 사이의 정수, 둘째 줄에는 그 수의 제곱근이 출력됩니다.
+
+
+# import random, math
+
+# random = random.randint(1, 100)
+# print(random, math.sqrt(random))
+
+
+# 08_01 실습 3. os로 폴더 목록 살펴보기
+#
+# 1. os 모듈을 가져오세요.
+# 2. getcwd로 현재 작업 폴더의 경로를 출력하세요.
+# 3. listdir로 data 폴더의 항목 목록을 가져와 변수에 저장하세요.
+# 4. for문으로 모든 항목의 이름을 하나씩 출력하세요.
+#    이어서 이름이 .csv로 끝나는 항목만 다시 출력하세요.
+#
+# 예상 결과
+# 현재 작업 경로, data 폴더의 전체 목록, .csv 파일 목록 순으로 출력됩니다.
+
+
+# import os
+
+# cwd = os.getcwd()
+# print(cwd)
+
+# list = os.listdir("data")
+
+# for i in list:
+#     print(i)
+#     if i.endswith(".csv"):
+#         print(i)
+
+
+# 08_01 실습 4. os로 파일 존재 확인하기
+#
+# 1. os 모듈을 가져오세요.
+# 2. os.path.join으로 폴더명 "data"와 파일명 "08_press.csv"를 연결하세요.
+# 3. os.path.exists로 해당 경로가 존재하는지 확인하고 결과를 출력하세요.
+# 4. if문으로 결과에 따라 "파일 있음" 또는 "파일 없음"을 출력하세요.
+#
+# 예상 결과
+# 파일이 있으면 첫 줄에 True, 둘째 줄에 "파일 있음"이 출력됩니다.
+# 파일이 없으면 첫 줄에 False, 둘째 줄에 "파일 없음"이 출력됩니다.
+
+# name = os.path.join("data", "08_press.csv")
+
+# is_name = os.path.exists(name)
+# print(is_name)
+
+
+# if os.path.exists(name):
+#     print("파일 있음")
+# else:
+#     print("파일 없음")
+
+
+# 08_01 실습 5. datetime으로 점검 기록 남기기
+#
+# 1. os와 datetime 모듈을 가져오세요.
+# 2. listdir로 data 폴더의 전체 항목 수를 구하세요.
+# 3. datetime.datetime.now()로 현재 시각을 구해 변수에 저장하세요.
+# 4. f-string으로 항목 수와 점검 시각을 한 줄에 출력하세요.
+#
+# 출력 형식
+# 항목 N개, 점검 시각 YYYY-MM-DD HH:MM:SS.ffffff
+
+
+# import datetime
+
+# len_list = len(os.listdir("data"))
+# time = datetime.datetime.now()
+
+# print(f"{len_list}/{time}")
+
+
+# 08_01 실습 6. 폴더에서 csv 파일만 골라내기
+#
+# 1. os 모듈을 가져오고 listdir로 data 폴더의 목록을 구하세요.
+# 2. 빈 리스트를 만들고 for문과 if문으로 .csv로 끝나는 이름만 모으세요.
+# 3. 모은 파일마다 os.path.join으로 폴더명과 파일명을 연결하세요.
+# 4. 첫 줄에 [CSV]를 출력하고, 다음 줄부터 각 경로 앞에 -를 붙여 출력하세요.
+#
+# 출력 예시
+# [CSV]
+#  - data/08_press.csv
+#  - data/09_ict_inspection.csv
+
+# list = os.listdir("data")
+# list_csv = []
+# for name in list:
+#     if name.endswith(".csv"):
+#         path = os.path.join("data/", name)
+#         list_csv.append(path)
+
+# print(f"[CSV]")
+# for name_csv in list_csv:
+#     print(f"- {name_csv}")
+
+
+# 08_02 실습 1. open으로 파일 읽기
+#
+# 1. open으로 data/08_press.csv를 읽기 모드("r"), utf-8로 여세요.
+# 2. read로 파일 전체를 읽어 출력한 뒤 close로 파일을 닫으세요.
+# 3. 같은 파일을 다시 열어 readlines로 읽고 결과를 출력하세요.
+# 4. 두 결과의 차이를 비교하고 close로 파일을 닫으세요.
+#
+# 예상 결과
+# read는 파일 전체를 하나의 문자열로 반환합니다.
+# readlines는 각 줄을 문자열로 담은 리스트를 반환합니다.
+
+# f = open("data/08_press_20_261221_3.csv", "r", encoding="utf-8")
+# r = f.read()
+# print(r)
+# f.close
+
+# f = open("data/08_press_20_261221_3.csv", "r", encoding="utf-8")
+# lines = f.readlines()
+# print(lines)
+# f.close
+
+
+# 08_02 실습 2. with open으로 파일에 쓰기
+#
+# 1. with open으로 08_out.txt를 쓰기 모드("w"), utf-8로 여세요.
+# 2. write로 "프레스 점검 시작"과 "이상 없음"을 차례로 쓰세요.
+#    각 문장 끝에는 줄바꿈 기호(\n)를 넣으세요.
+# 3. with 블록을 끝내 파일이 자동으로 닫히도록 하세요.
+# 4. 파일을 읽기 모드("r")로 다시 열어 저장한 내용을 출력하세요.
+#
+# 예상 결과
+# 프레스 점검 시작
+# 이상 없음
+
+# with open("08_out.txt", "w", encoding="utf-8") as f:
+#     f.write("프레스 점검 시작\n")
+#     f.write("이상 없음\n")
+
+
+# with open("08_out.txt", "r", encoding="utf-8") as f:
+#     content = f.read()
+#     print(content)
+
+
+# 08_02 실습 3. a 모드로 기록 이어붙이기
+#
+# 1. with open으로 08_log.txt를 추가 모드("a"), utf-8로 여세요.
+# 2. write로 "추가 기록"을 쓰고 줄바꿈 기호(\n)를 넣으세요.
+# 3. 읽기 모드("r")로 다시 열어 파일 전체를 출력하세요.
+# 4. 코드를 한 번 더 실행해 기존 내용이 남아 있는지 확인하세요.
+#    쓰기 모드("w")와 어떤 차이가 있는지 비교하세요.
+#
+# 예상 결과
+# 실행할 때마다 기존 내용 뒤에 "추가 기록"이 한 줄씩 쌓입니다.
+
+# with open("08_log.txt", "a", encoding="utf-8") as f:
+#     f.write("추가 기록\n")
+
+# with open("08_log.txt", "r", encoding="utf-8") as f:
+#     content = f.read()
+#     print(content)
+
+
+# 08_02 실습 4. csv.reader로 CSV 읽기
+#
+# 1. csv 모듈을 가져오세요.
+# 2. with open으로 data/08_press.csv를 읽기 모드("r"), utf-8로 여세요.
+# 3. csv.reader로 reader 객체를 만드세요.
+# 4. for문으로 헤더부터 마지막 데이터 행까지 한 행씩 꺼내 출력하세요.
+#
+# 예상 결과
+# 각 행이 리스트로 출력됩니다. 첫 줄은 다음과 같습니다.
+# ['설비ID', '시각', '진동X', '진동Y', '전류', '상태']
+
+
+# import csv
+
+# with open("data/08_press_20_261221_3.csv", "r", encoding="utf-8") as f:
+#     reader = csv.reader(f)
+#     for row in reader:
+#         print(row)
+
+
+# 08_02 실습 5. csv.writer로 CSV 쓰기
+#
+# 1. csv 모듈을 가져오세요.
+# 2. with open으로 08_summary.csv를 쓰기 모드("w")로 여세요.
+#    encoding="utf-8", newline=""을 지정하세요.
+# 3. csv.writer로 writer 객체를 만드세요.
+# 4. writerow로 아래 헤더를 먼저 쓰고 데이터 두 행을 차례로 쓰세요.
+#
+# 예상 파일 내용
+# 설비ID,상태
+# PRESS-10,1
+# PRESS-11,1
+
+# header = ["설비ID", "상태"]
+# rows = [["PRESS-10", 1], ["PRESS-11", 1]]
+
+# import csv
+
+# with open("08_summary.csv", "w", encoding="utf-8", newline="") as f:
+#     writer = csv.writer(f)
+#     writer.writerow(header)
+#     for row in rows:
+#         writer.writerow(row)
+
+
+# 08_02 실습 6. CSV 읽어 조건 저장하기
+#
+# 1. csv 모듈을 가져오고 data/08_press.csv를 utf-8로 여세요.
+# 2. csv.reader로 첫 행인 헤더를 읽어 따로 보관하세요.
+# 3. 나머지 행 중 여섯 번째 열인 상태가 문자열 "1"인 행만 리스트에 모으세요.
+# 4. csv.writer로 08_fail.csv에 헤더와 모은 행을 순서대로 쓰세요.
+#    원본의 여섯 열을 모두 유지하세요.
+#
+# 예상 결과
+# 08_fail.csv에 헤더와 PRESS-10, PRESS-11, PRESS-12의 데이터가
+# 한 행씩 저장되어 총 4행이 됩니다.
+
+import csv
+
+with open("data/08_press.csv", "r", encoding="utf-8", newline="") as f:
+    reader = csv.reader(f)
+    header = next(reader)
+    rows = list(reader)
+
+    fail_rows = []
+    for row in rows[1:]:
+        if row[5] == "1":
+            fail_rows.append(row)
+
+with open("08_fail.csv", "w", encoding="utf-8", newline="") as f:
+    writer = csv.writer(f)
+    writer.writerow(header)
+    for row in fail_rows:
+        writer.writerow(row)
